@@ -4,7 +4,7 @@ def inp_str(mensagem):
             texto = str(input(mensagem))
             break
         except:
-            print("Valor inválido. Por favor digite um texto.")
+            print("Valor inválido. Por favor digite um texto.\n")
     return texto
 
 def inp_int(mensagem):
@@ -13,7 +13,7 @@ def inp_int(mensagem):
             numero = int(input(mensagem))
             break
         except:
-            print("Valor inválido. Por favor digite um número inteiro.")
+            print("Valor inválido. Por favor digite um número inteiro.\n")
     return numero
 
 def inp_float(mensagem):
@@ -22,5 +22,5 @@ def inp_float(mensagem):
             numero = float(input(mensagem).replace(",", "."))
             break
         except:
-            print("Valor inválido. Por favor digite um texto.")
+            print("Valor inválido. Por favor digite apenas números.\n")
     return numero

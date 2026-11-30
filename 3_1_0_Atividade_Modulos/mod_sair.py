@@ -1,5 +1,5 @@
 from mod_inputs import inp_str
-
+from mod_msg import msg_encerramento
 def finalizar():
     while True:
         try:
@@ -11,7 +11,7 @@ def finalizar():
         except:
             print("Valor inválido!")
     if opcao in("S", "s"):
-        print("\nPrograma finalizado!")
+        msg_encerramento()
         return False
     else:
         return True
