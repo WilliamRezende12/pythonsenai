@@ -9,7 +9,7 @@ def recebe_opcao():
             opcao = mod_inputs.recebe_int("Digite uma opção do menu: ")
             match opcao:
                 case 0:
-                    print("Programa encerrado.")
+                    mod_msg.msg_encerramento()
                     break
                 case 1:
                     calculadora.main()
@@ -26,3 +26,6 @@ def main():
         mod_msg.msg_menu_principal()
         recebe_opcao()
         break
+
+if __name__ == "__main__":
+    main()

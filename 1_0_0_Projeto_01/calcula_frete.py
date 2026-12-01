@@ -1,6 +1,7 @@
 import mod_msg
 import mod_inputs
 import mod_finaliza
+import mod_aux
 
 def recebe_opcao():
     while True:
@@ -38,40 +39,44 @@ def tipo_emb(tipo_embalagem):
             embalagem = "Caixa Container"
     return embalagem
 
-def calculo_frete(distancia, tipo_embalagem):
+def calcula_frete(distancia, tipo_embalagem):
+
+    y = mod_inputs.recebe_float("Digite a altura em MTS: ")
+    x = mod_inputs.recebe_float("Digite a largura em MTS: ")
+    z = mod_inputs.recebe_float("Digite a profundidade em MTS: ")
+    w = mod_inputs.recebe_float("Digite o peso em KG: ")
+    total_itens = mod_inputs.recebe_int("Digite o total de itens: ")
+    
     match tipo_embalagem:
         case 1:
-            y = mod_inputs.recebe_float("Digite a altura em metros: ")
-            x = mod_inputs.recebe_float("Digite a largura em metros: ")
-            z = mod_inputs.recebe_float("Digite a profundidade em metros: ")
-            w = mod_inputs.recebe_float("Digite o peso em quilos: ")
-            f = 0.26
-        case 2:
-            y = mod_inputs.recebe_float("Digite a altura em metros: ")
-            x = mod_inputs.recebe_float("Digite a largura em metros: ")
-            z = mod_inputs.recebe_float("Digite a profundidade em metros: ")
-            w = mod_inputs.recebe_float("Digite o peso em quilos: ")
-            f = 0.37
-    formula = ((y * x * z * w) * (1 + f)) * (1 + (distancia * 9.8))
-    return formula
+            # Fator Calculo caixa de papelão
+            f = 0.015
+        case 2: 
+            # Fator Calculo container
+            f = 0.026
+    
+    cubagem = y * x * z * 166.67
+
+    if cubagem >= w:
+        peso_real = cubagem
+    else:
+        peso_real = w
+
+    formula = peso_real * distancia * f * total_itens
+    return round(formula, 2)
 
 def main():
     start = True
     while start:
+        mod_aux.limpar_tela()
         opcao = recebe_opcao()
         if opcao != 0:
             aeroporto = escolhe_aeroporto(opcao)
             distancia = escolhe_distancia(opcao)
             tipo_embalagem = recebe_embalagem()
             embalagem = tipo_emb(tipo_embalagem)
-            valor_frete = calculo_frete(distancia, tipo_embalagem)
-            total_itens = mod_inputs.recebe_int("Digite o total de itens: ")
-            resultado = valor_frete * total_itens
-            print("O aeroporto é: ", aeroporto)
-            print("A distância é: ", distancia, "Km")
-            print("O tipo de embalagem é: ", embalagem)
-            print("O total de itens é: ", total_itens)
-            print("O valor do frete é: RS", round(resultado, 2))
+            valor_frete = calcula_frete(distancia, tipo_embalagem)
+            mod_msg.msg_frete_final(aeroporto, distancia, embalagem, valor_frete)
             start = mod_finaliza.finaliza_programa()
         else:
             break

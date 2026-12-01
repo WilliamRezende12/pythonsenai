@@ -1,6 +1,7 @@
 import mod_msg
 import mod_inputs
 import mod_finaliza
+import mod_aux
 
 def valida_operador():
     while True:
@@ -39,6 +40,7 @@ def mensagem_final(num1, num2, operador, resultado):
 def main():
     start = True
     while start:
+        mod_aux.limpar_tela()
         mod_msg.msg_calc_ini()
         num1 = mod_inputs.recebe_float("Digite o primeiro número: ")
         num2 = mod_inputs.recebe_float("Digite o segundo número: ")
