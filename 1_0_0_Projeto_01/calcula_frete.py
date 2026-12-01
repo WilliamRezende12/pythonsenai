@@ -79,6 +79,8 @@ def main():
             mod_msg.msg_frete_final(aeroporto, distancia, embalagem, valor_frete)
             start = mod_finaliza.finaliza_programa()
         else:
+            mod_msg.msg_encerramento()
+            mod_msg.msg_menu_principal()
             break
 
 if __name__ == "__main__":

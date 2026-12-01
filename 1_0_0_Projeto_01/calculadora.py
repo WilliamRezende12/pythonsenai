@@ -3,6 +3,16 @@ import mod_inputs
 import mod_finaliza
 import mod_aux
 
+def recebe_opcao():
+    while True:
+        mod_msg.msg_calc_ini()
+        opcao = mod_inputs.recebe_int("Digite uma opção: ")
+        if opcao in(0, 1):
+            break
+        else:
+            print("Opção inválida!\n")
+    return opcao
+
 def valida_operador():
     while True:
         print(" Digite + para ADIÇÃO")
@@ -41,10 +51,15 @@ def main():
     start = True
     while start:
         mod_aux.limpar_tela()
-        mod_msg.msg_calc_ini()
-        num1 = mod_inputs.recebe_float("Digite o primeiro número: ")
-        num2 = mod_inputs.recebe_float("Digite o segundo número: ")
-        operador = valida_operador()
-        resultado = realiza_calculo(num1, num2, operador)
-        mensagem_final(num1, num2, operador, resultado)
-        start = mod_finaliza.finaliza_programa()
+        opcao = recebe_opcao()
+        if opcao != 0:
+            num1 = mod_inputs.recebe_float("Digite o primeiro número: ")
+            num2 = mod_inputs.recebe_float("Digite o segundo número: ")
+            operador = valida_operador()
+            resultado = realiza_calculo(num1, num2, operador)
+            mensagem_final(num1, num2, operador, resultado)
+            start = mod_finaliza.finaliza_programa()
+        else:
+            mod_msg.msg_encerramento()
+            mod_msg.msg_menu_principal()
+            break

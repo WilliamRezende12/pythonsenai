@@ -23,6 +23,7 @@ def msg_menu_principal():
 def msg_calc_ini():
     mensagem = pyfiglet.figlet_format("Bem-vindo a Calculadora!", font="rectangles")
     print(mensagem)
+    print("0 - SAIR | 1 - PROSSEGUIR")
 
 def msg_ct_aeroporto():
     mensagem = (pyfiglet.figlet_format("Cotar Frete!", font="rectangles"))
