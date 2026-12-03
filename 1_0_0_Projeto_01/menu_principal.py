@@ -13,7 +13,6 @@ def recebe_opcao():
                     break
                 case 1:
                     calculadora.main()
-                    break
                 case 2:
                     calcula_frete.main()
                 case _:
