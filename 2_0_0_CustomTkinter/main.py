@@ -40,7 +40,7 @@ titulo = ctk.CTkLabel(janela, text="Bem vindo ao Sistema!", font=("Roboto", 21, 
 titulo.pack(pady=40)
 
 # Carregando a Imagem
-imagem = ctk.CTkImage(dark_image=Image.open("logo_login.png"), size=(250, 130))
+imagem = ctk.CTkImage(dark_image=Image.open("logo.png"), size=(250, 130))
 
 # Inserindo a imagem na Janela
 visualizar = ctk.CTkLabel(janela, image=imagem, text="")

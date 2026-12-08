@@ -23,7 +23,7 @@ botao_cota_frete.pack(pady=20)
 botao_calculadora = ctk.CTkButton(janela, text="CALCULADORA", font=("Roboto", 15, "bold"), width=300, height=50)
 botao_calculadora.pack(pady=20)
 
-botao_sair = ctk.CTkButton(janela, text="SAIR", font=("Roboto", 15, "bold"), width=300, height=50, fg_color="red", hover_color="#000000")
+botao_sair = ctk.CTkButton(janela, text="SAIR", font=("Roboto", 15, "bold"), width=300, height=50, fg_color="red", hover_color="#D62B2B")
 botao_sair.pack(pady=20)
 
 janela.mainloop()
