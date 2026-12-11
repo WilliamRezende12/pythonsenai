@@ -1,190 +1,413 @@
-# Instalar a seguinte biblioteca
-#pip install customtkinter
-#pip install pillow
 
-# Importando a biblioteca customtkinter definindo um ALIAS
 import customtkinter as ctk
-from PIL import Image
-
-# Definindo o temo da aparencia da janela (light, dark ou system)
-ctk.set_appearance_mode("dark")
-
-# Definindo a cor padrão dos elementos
-ctk.set_default_color_theme("blue")
-
-# Criando a Janela (interface gráfica principal)
-janela = ctk.CTk()
-
-# Definindo as dimensões da janela em pixels
-janela.geometry("820x950") # 820 = Largura e 800 = Altura
-
-# Bloqueia o maximizar da janela
-janela.resizable(False, False)
-
-# Definindo um titulo para a janela
-janela.title("Cotação de Frete")
-
-# Aqui fica os lementos da janela
-
-# Inserindo meu primeiro titulo
-titulo = ctk.CTkLabel(janela, text="COTAÇÃO DE FRETE", font=("Roboto", 30, "bold"))
-titulo.pack(pady=10)
-
-# Carregando a Imagem
-imagem = ctk.CTkImage(dark_image=Image.open("icon_ctfrete.png"), size=(120, 120))
-
-# Inserindo a imagem na Janela
-visualizar = ctk.CTkLabel(janela, image=imagem, text="")
-visualizar.pack(pady=10)
-
-# Frame principal
-frame = ctk.CTkFrame(janela)
-frame.pack(padx=20, pady=30, fill="x")
-
-# ------- INICIO - FRAME RADIO BUTTOM --------------------------------------------------- >>>>>>>>>
-
-frame_info = ctk.CTkFrame(frame)
-frame_info.pack(padx=5, pady=5, fill="x")
-
-campo_frame = ctk.CTkFrame(frame_info, fg_color="transparent")
-campo_frame.pack(padx=5)
-txt_result = ctk.CTkLabel(campo_frame, text="Origem: Viracopos-SP", width=400, font=("Arial", 13, "bold"))
-txt_result.pack(pady=(5, 5), padx=5)
-
-# Frame do RadioButton
-frame_radio_lb = ctk.CTkFrame(frame)
-frame_radio_lb.pack(padx=5, pady=5, fill="x")
-
-# Inserindo meu primeiro titulo
-titulo = ctk.CTkLabel(frame_radio_lb, text="SELECIONE UM DESTINO", font=("Roboto", 17, "bold"))
-titulo.pack(pady=10)
-
-# Frame do RadioButton
-frame_radio = ctk.CTkFrame(frame, fg_color="transparent")
-frame_radio.pack(padx=5, pady=10, fill="x")
 
 
-# Variavel de Recebimento do Seletor
-radio_var = ctk.IntVar(value=0)
+def main(janela_principal, ao_fechar):
 
-campo_frame = ctk.CTkFrame(frame_radio, fg_color="transparent")
-campo_frame.pack(side="left", padx=5)
-opc_1 = ctk.CTkRadioButton(campo_frame, text = "Congonhas-SP", variable = radio_var, value = 1)
-opc_1.pack(side="left", padx=5)
+    # Destinos e distâncias
+    destinos = {
+        "Congonhas/SP - 102 KM": 102,
+        "Guarulhos/SP - 112 KM": 112,
+        "Campo de Marte/SP - 98 KM": 98,
+        "Pinto Martins/CE - 2.922 KM": 2922,
+        "Eduardo Gomes/AM - 6.294 KM": 6294
+    }
 
-campo_frame = ctk.CTkFrame(frame_radio, fg_color="transparent")
-campo_frame.pack(side="left", padx=5)
-opc_2 = ctk.CTkRadioButton(campo_frame, text = "Guarulhos-SP", variable = radio_var, value = 2)
-opc_2.pack(side="left", padx=5)
+    # Fatores das embalagens
+    embalagens = {
+        "Papelão": 0.015,
+        "Container": 0.026
+    }
 
-campo_frame = ctk.CTkFrame(frame_radio, fg_color="transparent")
-campo_frame.pack(side="left", padx=5)
-opc_2 = ctk.CTkRadioButton(campo_frame, text = "Campo de Marte-SP", variable = radio_var, value = 3)
-opc_2.pack(side="left", padx=5)
+    # Fechar janela
+    def fechar_janela():
+        janela.destroy()
+        ao_fechar()
 
-campo_frame = ctk.CTkFrame(frame_radio, fg_color="transparent")
-campo_frame.pack(side="left", padx=5)
-opc_2 = ctk.CTkRadioButton(campo_frame, text = "Pinto Martins-CE", variable = radio_var, value = 4)
-opc_2.pack(side="left", padx=5)
+    # Sair do sistema
+    def sair_programa():
+        mensagem_saida.configure(
+            text="Saindo...",
+            text_color="red"
+        )
+        janela.update_idletasks()
+        janela.after(1000, janela_principal.destroy)
 
-campo_frame = ctk.CTkFrame(frame_radio, fg_color="transparent")
-campo_frame.pack(side="left", padx=5)
-opc_2 = ctk.CTkRadioButton(campo_frame, text = "Eduardo Gomes-AM", variable = radio_var, value = 5)
-opc_2.pack(side="left", padx=5)
+    # Converter valores
+    def converter_numero(campo):
+        valor = campo.get().strip().replace(",", ".")
+        try:
+            numero = float(valor)
+        except ValueError:
+            raise ValueError("Digite apenas números.")
 
-# Frame do RadioButton 2
-frame_radio_lb = ctk.CTkFrame(frame)
-frame_radio_lb.pack(padx=5, pady=5, fill="x")
+        if numero <= 0:
+            raise ValueError("Digite somente valores maiores que zero!")
 
-# Inserindo meu primeiro titulo
-titulo = ctk.CTkLabel(frame_radio_lb, text="SELECIONE UM TIPO DE EMBALAGEM", font=("Roboto", 17, "bold"))
-titulo.pack(pady=10)
+        return numero
 
-# Frame do RadioButton
-frame_radio = ctk.CTkFrame(frame, fg_color="transparent")
-frame_radio.pack(padx=5, pady=10, fill="x")
+    # Limpar todos os filtros
+    def limpar_filtros():
 
-# Variavel de Recebimento do Seletor
-radio_var = ctk.IntVar(value=0)
+        destino_var.set("Selecione o destino")
+        embalagem_var.set("Selecione a embalagem")
 
-campo_frame = ctk.CTkFrame(frame_radio, fg_color="transparent")
-campo_frame.pack(side="left", padx=5)
-opc_1 = ctk.CTkRadioButton(campo_frame, text = "Embalagem Papelão", variable = radio_var, value = 1)
-opc_1.pack(side="left", padx=5)
+        altura.delete(0, "end")
+        largura.delete(0, "end")
+        profundidade.delete(0, "end")
+        peso.delete(0, "end")
+        total.delete(0, "end")
 
-campo_frame = ctk.CTkFrame(frame_radio, fg_color="transparent")
-campo_frame.pack(side="left", padx=5)
-opc_2 = ctk.CTkRadioButton(campo_frame, text = "Embalagem Container", variable = radio_var, value = 2)
-opc_2.pack(side="left", padx=5)
+        resultado_titulo.configure(text="")
+        resultado_valor.configure(text="")
+        mensagem.configure(text="")
 
-# ------- INICIO - FRAME CTkEntry --------------------------------------------------- >>>>>>>>>
+    # Calcular frete
+    def calcular_frete():
 
-# Frame dos inputs
-frame_label_2 = ctk.CTkFrame(frame)
-frame_label_2.pack(padx=5, pady=20, fill="x")
+        # Verificar campos vazios e seleções
+        campos_obrigatorios = [
+            altura.get().strip(),
+            largura.get().strip(),
+            profundidade.get().strip(),
+            peso.get().strip(),
+            total.get().strip()
+        ]
 
-# Inserindo meu segundo titulo
-titulo = ctk.CTkLabel(frame_label_2, text="ESCOLHA AS DIMENSÕES", font=("Roboto", 15, "bold"))
-titulo.pack(pady=(10, 10))
+        if (
+            any(campo == "" for campo in campos_obrigatorios)
+            or destino_var.get() not in destinos
+            or embalagem_var.get() not in embalagens
+        ):
+            resultado_titulo.configure(text="")
+            resultado_valor.configure(text="")
 
-# Frame dos inputs
-inputs_frame = ctk.CTkFrame(frame, fg_color="transparent")
-inputs_frame.pack(padx=5, pady=5, fill="x")
+            mensagem.configure(
+                text="Erro! Preencha todas as informações para calcular o frete.",
+                text_color="red",
+                font=("Roboto", 13, "bold")
+            )
+            return
 
-# Frame do CTkEntry - Altura
-campo_frame = ctk.CTkFrame(inputs_frame, fg_color="transparent")
-campo_frame.pack(side="left", padx=5)
-txt_altura = ctk.CTkLabel(campo_frame, text="Digite a altura em MTS", font=("Arial", 12, "bold"))
-txt_altura.pack(anchor="w", pady=(5, 5), padx=5)
-altura = ctk.CTkEntry(campo_frame, placeholder_text="0.00", width=170, height=35)
-altura.pack(side="left", padx=5)
+        try:
+            # Receber dimensões e peso
+            y = converter_numero(altura)
+            x = converter_numero(largura)
+            z = converter_numero(profundidade)
+            w = converter_numero(peso)
 
-# Frame do CTkEntry - Largura
-campo_frame = ctk.CTkFrame(inputs_frame, fg_color="transparent")
-campo_frame.pack(side="left", padx=5)
-txt_largura = ctk.CTkLabel(campo_frame, text="Digite a largura em MTS", font=("Arial", 12, "bold"))
-txt_largura.pack(anchor="w", pady=(5, 5), padx=5)
-largura = ctk.CTkEntry(campo_frame, placeholder_text="0.00", width=170, height=35)
-largura.pack(side="left", padx=5)
+            # Quantidade de itens
+            quantidade = total.get().strip()
 
-# Frame do CTkEntry - Profundidade
-campo_frame = ctk.CTkFrame(inputs_frame, fg_color="transparent")
-campo_frame.pack(side="left", padx=5)
-txt_prof = ctk.CTkLabel(campo_frame, text="Digite a profundidade em MTS", font=("Arial", 12, "bold"))
-txt_prof.pack(anchor="w", pady=(5, 5), padx=5)
-prof = ctk.CTkEntry(campo_frame, placeholder_text="0.00", width=170, height=35)
-prof.pack(expand=True, padx=5)
+            if not quantidade.isdigit() or int(quantidade) <= 0:
+                raise ValueError("Digite uma quantidade inteira válida!")
 
-# Frame do CTkEntry - Peso
-campo_frame = ctk.CTkFrame(inputs_frame, fg_color="transparent")
-campo_frame.pack(side="left", padx=5)
-txt_peso = ctk.CTkLabel(campo_frame, text="Digite o Peso em KG", justify="center", anchor="center", font=("Arial", 12, "bold"))
-txt_peso.pack(pady=(5, 5), padx=5)
-peso = ctk.CTkEntry(campo_frame, placeholder_text="0.00", justify="center", width=170, height=35, font=("Arial", 12, "bold"))
-peso.pack(expand=True, padx=5)
+            total_itens = int(quantidade)
 
-# ------- FIM - FRAME RADIO BUTTOM --------------------------------------------------- >>>>>>>>>
+            # Destino e embalagem
+            distancia = destinos[destino_var.get()]
+            fator = embalagens[embalagem_var.get()]
 
-# ------- INICIO - FRAME CTkEntry Total de Itens --------------------------------------------------- >>>>>>>>>
+            # Fórmula original
+            cubagem = y * x * z * 166.67
 
-# Frame do Total de Itens
-frame_total = ctk.CTkFrame(frame)
-frame_total.pack(padx=5, pady=5, fill="x")
+            if cubagem >= w:
+                peso_real = cubagem
+            else:
+                peso_real = w
 
-# Frame do CTkEntry - Total de itens
-campo_frame = ctk.CTkFrame(frame_total, fg_color="transparent")
-campo_frame.pack(side="left", padx=5)
-txt_total = ctk.CTkLabel(campo_frame, text="Digite o total de itens", justify="center", anchor="center", font=("Arial", 13, "bold"))
-txt_total.pack(pady=(10, 10), padx=10)
-total = ctk.CTkEntry(campo_frame, placeholder_text="0.00", justify="center", width=800, height=50, font=("Arial", 40, "bold"))
-total.pack(side="left", padx=5)
+            resultado = peso_real * distancia * fator * total_itens
 
-# ------- FIM - FRAME CTkEntry Total de itens --------------------------------------------------- >>>>>>>>>
+            # Formatação em reais
+            valor_formatado = (
+                f"R$ {resultado:,.2f}"
+                .replace(",", "X")
+                .replace(".", ",")
+                .replace("X", ".")
+            )
 
-# Botão CALCULAR
+            resultado_titulo.configure(
+                text="O VALOR DO FRETE É DE:",
+                text_color="white"
+            )
 
-botao = ctk.CTkButton(janela, text="CALCULAR", font=("Roboto", 15, "bold"), width=200, height=50, command="", hover_color="#000000")
-botao.pack(padx= 10, pady=10)
+            resultado_valor.configure(
+                text=valor_formatado,
+                text_color="#27A6F5"
+            )
 
-# Compila o Objeto da Janela
-janela.mainloop()
+            mensagem.configure(text="")
+
+        except ValueError as erro:
+            resultado_titulo.configure(text="")
+            resultado_valor.configure(text="")
+
+            mensagem.configure(
+                text=str(erro),
+                text_color="red"
+            )
+
+        except OverflowError:
+            resultado_titulo.configure(text="")
+            resultado_valor.configure(text="")
+
+            mensagem.configure(
+                text="Valores muito grandes para calcular!",
+                text_color="red"
+            )
+
+    # Configurações da janela
+    ctk.set_appearance_mode("dark")
+    ctk.set_default_color_theme("blue")
+
+    janela = ctk.CTkToplevel(janela_principal)
+    janela.geometry("430x760")
+    janela.resizable(False, False)
+    janela.title("Cotação de Frete")
+    janela.protocol("WM_DELETE_WINDOW", fechar_janela)
+
+    # Título
+    titulo = ctk.CTkLabel(
+        janela,
+        text="COTAÇÃO DE FRETE",
+        font=("Roboto", 27, "bold"),
+        text_color="#27A6F5"
+    )
+    titulo.pack(pady=(12, 5))
+
+    subtitulo = ctk.CTkLabel(
+        janela,
+        text="Preencha os dados para calcular o frete.",
+        font=("Roboto", 13, "bold")
+    )
+    subtitulo.pack(pady=(0, 8))
+
+    # Frame principal
+    frame = ctk.CTkFrame(janela)
+    frame.pack(padx=20, pady=5, fill="x")
+
+    # Destino
+    ctk.CTkLabel(
+        frame,
+        text="DESTINO",
+        font=("Roboto", 13, "bold")
+    ).pack(anchor="w", padx=12, pady=(8, 3))
+
+    destino_var = ctk.StringVar(value="Selecione o destino")
+
+    campo_destino = ctk.CTkOptionMenu(
+        frame,
+        variable=destino_var,
+        values=[
+            "Selecione o destino",
+            "Congonhas/SP - 102 KM",
+            "Guarulhos/SP - 112 KM",
+            "Campo de Marte/SP - 98 KM",
+            "Pinto Martins/CE - 2.922 KM",
+            "Eduardo Gomes/AM - 6.294 KM"
+        ],
+        width=350,
+        height=35
+    )
+    campo_destino.pack(padx=12, pady=(0, 8))
+
+    # Embalagem
+    ctk.CTkLabel(
+        frame,
+        text="TIPO DE EMBALAGEM",
+        font=("Roboto", 13, "bold")
+    ).pack(anchor="w", padx=12, pady=(3, 3))
+
+    embalagem_var = ctk.StringVar(value="Selecione a embalagem")
+
+    campo_embalagem = ctk.CTkOptionMenu(
+        frame,
+        variable=embalagem_var,
+        values=[
+            "Selecione a embalagem",
+            "Papelão",
+            "Container"
+        ],
+        width=350,
+        height=35
+    )
+    campo_embalagem.pack(padx=12, pady=(0, 8))
+
+    # Dimensões
+    ctk.CTkLabel(
+        frame,
+        text="DIMENSÕES E PESO",
+        font=("Roboto", 13, "bold")
+    ).pack(anchor="w", padx=12, pady=(3, 5))
+
+    campos = ctk.CTkFrame(frame, fg_color="transparent")
+    campos.pack(padx=8, fill="x")
+
+    campos.grid_columnconfigure((0, 1), weight=1)
+
+    # Altura
+    altura_frame = ctk.CTkFrame(campos, fg_color="transparent")
+    altura_frame.grid(row=0, column=0, padx=4, pady=4, sticky="ew")
+
+    ctk.CTkLabel(
+        altura_frame,
+        text="Altura (MTS)",
+        font=("Roboto", 12, "bold")
+    ).pack(anchor="w")
+
+    altura = ctk.CTkEntry(
+        altura_frame,
+        placeholder_text="Ex.: 1.50",
+        height=35
+    )
+    altura.pack(fill="x")
+
+    # Largura
+    largura_frame = ctk.CTkFrame(campos, fg_color="transparent")
+    largura_frame.grid(row=0, column=1, padx=4, pady=4, sticky="ew")
+
+    ctk.CTkLabel(
+        largura_frame,
+        text="Largura (MTS)",
+        font=("Roboto", 12, "bold")
+    ).pack(anchor="w")
+
+    largura = ctk.CTkEntry(
+        largura_frame,
+        placeholder_text="Ex.: 1.20",
+        height=35
+    )
+    largura.pack(fill="x")
+
+    # Profundidade
+    profundidade_frame = ctk.CTkFrame(campos, fg_color="transparent")
+    profundidade_frame.grid(row=1, column=0, padx=4, pady=4, sticky="ew")
+
+    ctk.CTkLabel(
+        profundidade_frame,
+        text="Profundidade (MTS)",
+        font=("Roboto", 12, "bold")
+    ).pack(anchor="w")
+
+    profundidade = ctk.CTkEntry(
+        profundidade_frame,
+        placeholder_text="Ex.: 2.00",
+        height=35
+    )
+    profundidade.pack(fill="x")
+
+    # Peso
+    peso_frame = ctk.CTkFrame(campos, fg_color="transparent")
+    peso_frame.grid(row=1, column=1, padx=4, pady=4, sticky="ew")
+
+    ctk.CTkLabel(
+        peso_frame,
+        text="Peso (KG)",
+        font=("Roboto", 12, "bold")
+    ).pack(anchor="w")
+
+    peso = ctk.CTkEntry(
+        peso_frame,
+        placeholder_text="Ex.: 500",
+        height=35
+    )
+    peso.pack(fill="x")
+
+    # Quantidade e limpar filtros
+    ctk.CTkLabel(
+        frame,
+        text="QUANTIDADE DE ITENS",
+        font=("Roboto", 12, "bold")
+    ).pack(anchor="w", padx=12, pady=(10, 4))
+
+    quantidade_frame = ctk.CTkFrame(
+        frame,
+        fg_color="transparent"
+    )
+    quantidade_frame.pack(padx=12, pady=(0, 12), fill="x")
+
+    total = ctk.CTkEntry(
+        quantidade_frame,
+        placeholder_text="Quantidade",
+        height=38,
+        width=145,
+        justify="center"
+    )
+    total.pack(side="left", padx=(0, 8))
+
+    botao_limpar = ctk.CTkButton(
+        quantidade_frame,
+        text="LIMPAR FILTROS",
+        font=("Roboto", 12, "bold"),
+        height=38,
+        command=limpar_filtros
+    )
+    botao_limpar.pack(side="left", fill="x", expand=True)
+
+    # Calcular
+    botao = ctk.CTkButton(
+        janela,
+        text="CALCULAR FRETE",
+        font=("Roboto", 14, "bold"),
+        width=350,
+        height=42,
+        hover_color="#12558A",
+        command=calcular_frete
+    )
+    botao.pack(pady=8)
+
+    # Resultado
+    resultado_titulo = ctk.CTkLabel(
+        janela,
+        text="",
+        font=("Roboto", 13, "bold")
+    )
+    resultado_titulo.pack(pady=(3, 0))
+
+    resultado_valor = ctk.CTkLabel(
+        janela,
+        text="",
+        font=("Roboto", 29, "bold")
+    )
+    resultado_valor.pack(pady=2)
+
+    mensagem = ctk.CTkLabel(
+        janela,
+        text="",
+        font=("Roboto", 11, "bold"),
+        wraplength=380
+    )
+    mensagem.pack(pady=2)
+
+    # Voltar ao menu
+    botao_voltar = ctk.CTkButton(
+        janela,
+        text="VOLTAR AO MENU",
+        font=("Roboto", 13, "bold"),
+        width=350,
+        height=38,
+        command=fechar_janela
+    )
+    botao_voltar.pack(pady=(6, 3))
+
+    # Sair do sistema
+    botao_sair = ctk.CTkButton(
+        janela,
+        text="SAIR DO SISTEMA",
+        font=("Roboto", 13, "bold"),
+        width=350,
+        height=38,
+        fg_color="red",
+        hover_color="#D62B2B",
+        command=sair_programa
+    )
+    botao_sair.pack(pady=3)
+
+    mensagem_saida = ctk.CTkLabel(
+        janela,
+        text="",
+        font=("Roboto", 12, "bold")
+    )
+    mensagem_saida.pack(pady=1)
+
+    return janela
