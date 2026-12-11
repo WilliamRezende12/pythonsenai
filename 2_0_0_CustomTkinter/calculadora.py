@@ -1,17 +1,10 @@
-
 import customtkinter as ctk
-
 
 def main(janela_principal, ao_fechar):
 
     def fechar_janela():
         janela.destroy()
         ao_fechar()
-
-    def sair_programa():
-        mensagem_saida.configure(text="Saindo...", text_color="red")
-        janela.update_idletasks()
-        janela.after(1000, janela_principal.destroy)
 
     valor_atual = ""
     primeiro_valor = None
@@ -242,41 +235,5 @@ def main(janela_principal, ao_fechar):
         command=calcular
     )
     botao_igual.grid(row=4, column=2, columnspan=2, padx=5, pady=5)
-
-    # Botões inferiores
-    botoes_inferiores = ctk.CTkFrame(
-        janela,
-        fg_color="transparent"
-    )
-    botoes_inferiores.pack(pady=10)
-
-    botao_voltar = ctk.CTkButton(
-        botoes_inferiores,
-        text="VOLTAR AO MENU",
-        font=("Roboto", 14, "bold"),
-        width=300,
-        height=42,
-        command=fechar_janela
-    )
-    botao_voltar.pack(pady=6)
-
-    botao_sair = ctk.CTkButton(
-        botoes_inferiores,
-        text="SAIR DO SISTEMA",
-        font=("Roboto", 14, "bold"),
-        width=300,
-        height=42,
-        fg_color="red",
-        hover_color="#D62B2B",
-        command=sair_programa
-    )
-    botao_sair.pack(pady=6)
-
-    mensagem_saida = ctk.CTkLabel(
-        janela,
-        text="",
-        font=("Roboto", 13, "bold")
-    )
-    mensagem_saida.pack(pady=2)
 
     return janela

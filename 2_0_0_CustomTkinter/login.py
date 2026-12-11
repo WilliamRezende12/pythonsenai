@@ -1,4 +1,3 @@
-
 import customtkinter as ctk
 from PIL import Image
 import menu

@@ -1,8 +1,6 @@
-
 import customtkinter as ctk
 import calculadora
 import cotacao_frete
-
 
 def main(janela):
 

@@ -1,6 +1,4 @@
-
 import customtkinter as ctk
-
 
 def main(janela_principal, ao_fechar):
 
@@ -23,15 +21,6 @@ def main(janela_principal, ao_fechar):
     def fechar_janela():
         janela.destroy()
         ao_fechar()
-
-    # Sair do sistema
-    def sair_programa():
-        mensagem_saida.configure(
-            text="Saindo...",
-            text_color="red"
-        )
-        janela.update_idletasks()
-        janela.after(1000, janela_principal.destroy)
 
     # Converter valores
     def converter_numero(campo):
@@ -378,36 +367,5 @@ def main(janela_principal, ao_fechar):
         wraplength=380
     )
     mensagem.pack(pady=2)
-
-    # Voltar ao menu
-    botao_voltar = ctk.CTkButton(
-        janela,
-        text="VOLTAR AO MENU",
-        font=("Roboto", 13, "bold"),
-        width=350,
-        height=38,
-        command=fechar_janela
-    )
-    botao_voltar.pack(pady=(2, 1))
-
-    # Sair do sistema
-    botao_sair = ctk.CTkButton(
-        janela,
-        text="SAIR DO SISTEMA",
-        font=("Roboto", 13, "bold"),
-        width=350,
-        height=38,
-        fg_color="red",
-        hover_color="#D62B2B",
-        command=sair_programa
-    )
-    botao_sair.pack(pady=(2, 1))
-
-    mensagem_saida = ctk.CTkLabel(
-        janela,
-        text="",
-        font=("Roboto", 12, "bold")
-    )
-    mensagem_saida.pack(pady=1)
 
     return janela
