@@ -388,7 +388,7 @@ def main(janela_principal, ao_fechar):
         height=38,
         command=fechar_janela
     )
-    botao_voltar.pack(pady=(6, 3))
+    botao_voltar.pack(pady=(2, 1))
 
     # Sair do sistema
     botao_sair = ctk.CTkButton(
@@ -401,7 +401,7 @@ def main(janela_principal, ao_fechar):
         hover_color="#D62B2B",
         command=sair_programa
     )
-    botao_sair.pack(pady=3)
+    botao_sair.pack(pady=(2, 1))
 
     mensagem_saida = ctk.CTkLabel(
         janela,
